@@ -6,15 +6,23 @@
  "cards": 192,
  "injured": [
   "anaheim/Carlsson",
+  "boston/E. Lindholm",
+  "boston/Pastrnak",
   "chicago/Bedard",
   "chicago/Byram",
   "colorado/MacKinnon",
+  "edmonton/Andersen",
   "minnesota/Hughes",
   "montreal/Matheson",
-  "pittsburgh/Rust",
-  "rangers/Perreault",
+  "rangers/Shesterkin",
+  "seattle/Catton",
+  "seattle/McCann",
+  "stlouis/Snuggerud",
+  "utah/Sergachev",
+  "vancouver/Demko",
   "vancouver/Pettersson",
+  "washington/Chychrun",
   "washington/Kyrou"
  ],
- "espn_ir_listed": 74
+ "espn_ir_listed": 95
 }

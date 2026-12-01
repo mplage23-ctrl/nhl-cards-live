@@ -147,6 +147,38 @@ def league(report):
         report['errors']['_leaders'] = str(ex)
     return out
 
+# ---------- rosters: every team's players + ice time (the app's Depth Charts section) ----------
+TEAM_ABBR = ['ANA','BOS','BUF','CGY','CAR','CHI','COL','CBJ','DAL','DET','EDM','FLA','LAK','MIN','MTL','NSH','NJD','NYI','NYR','OTT',
+             'PHI','PIT','SJS','SEA','STL','TBL','TOR','UTA','VAN','VGK','WSH','WPG']
+def rosters(report):
+    """-> {ABBR: [{id, f, l, n (sweater), p (C/L/R/D/G), s (shoots), gp, pts, t (avg TOI, seconds) | gs (goalie starts)}]}"""
+    out = {}
+    for ab in TEAM_ABBR:
+        try:
+            r = get('https://api-web.nhle.com/v1/roster/%s/current' % ab); time.sleep(0.2)
+            try: cs = get('https://api-web.nhle.com/v1/club-stats/%s/now' % ab)
+            except Exception: cs = {}
+            time.sleep(0.2)
+            sk = {x.get('playerId'): x for x in (cs.get('skaters') or [])}
+            gl = {x.get('playerId'): x for x in (cs.get('goalies') or [])}
+            rows = []
+            for grp in ('forwards', 'defensemen', 'goalies'):
+                for p in r.get(grp) or []:
+                    pid = p.get('id')
+                    e = {'id': pid, 'f': (p.get('firstName') or {}).get('default'), 'l': (p.get('lastName') or {}).get('default'),
+                         'n': p.get('sweaterNumber'), 'p': p.get('positionCode'), 's': p.get('shootsCatches')}
+                    if grp == 'goalies':
+                        g = gl.get(pid) or {}
+                        e.update(p='G', gp=g.get('gamesPlayed') or 0, gs=g.get('gamesStarted') or 0)
+                    else:
+                        x = sk.get(pid) or {}
+                        e.update(gp=x.get('gamesPlayed') or 0, pts=x.get('points') or 0, t=int(round(x.get('avgTimeOnIcePerGame') or 0)))
+                    rows.append(e)
+            if rows: out[ab] = rows
+        except Exception as ex:
+            report['errors']['_roster_' + ab] = str(ex)
+    return out
+
 def pct3(x): return ('%.3f' % x).lstrip('0') if x is not None else None
 
 def build(pid, goalie, cur, inj=None):
@@ -208,6 +240,7 @@ def main():
         time.sleep(0.25)
     out = {'season': label, 'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'players': players}
     out['league'] = league(report)
+    out['rosters'] = rosters(report)
     json.dump(out, open(P('stats.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     report['matched'] = len(players); report['cards'] = len(cards)
     report['injured'] = sorted(k for k, v in players.items() if v.get('inj'))

@@ -272,12 +272,12 @@
 "bp": "Cranbrook, BC"
 },
 {
-"key": "chicago/Levshunov",
+"key": "chicago/Rinzel",
 "slug": "chicago",
-"name": "Levshunov",
+"name": "Rinzel",
 "pos": "RD",
-"born": "Oct 28, 2005",
-"bp": "Zhlobin, Belarus"
+"born": "Jun 25, 2004",
+"bp": "Chanhassen, MN"
 },
 {
 "key": "chicago/Knight",
@@ -336,12 +336,12 @@
 "bp": "Thunder Bay, ON"
 },
 {
-"key": "columbus/Nichushkin",
+"key": "columbus/Knies",
 "slug": "columbus",
-"name": "Nichushkin",
+"name": "Knies",
 "pos": "LW",
-"born": "Mar 4, 1995",
-"bp": "Chelyabinsk, Russia"
+"born": "Oct 17, 2002",
+"bp": "Phoenix, AZ"
 },
 {
 "key": "columbus/Fantilli",
@@ -440,12 +440,12 @@
 "bp": "Göteborg, Sweden"
 },
 {
-"key": "detroit/Larkin",
+"key": "detroit/Finnie",
 "slug": "detroit",
-"name": "Larkin",
+"name": "Finnie",
 "pos": "C",
-"born": "Jul 30, 1996",
-"bp": "Waterford, MI"
+"born": "Jun 27, 2005",
+"bp": "Lethbridge, AB"
 },
 {
 "key": "detroit/DeBrincat",
@@ -1024,12 +1024,12 @@
 "bp": "Huddinge, Sweden"
 },
 {
-"key": "rangers/Perreault",
+"key": "rangers/Miller",
 "slug": "rangers",
-"name": "Perreault",
+"name": "Miller",
 "pos": "RW",
-"born": "May 7, 2005",
-"bp": "Hinsdale, IL"
+"born": "Mar 14, 1993",
+"bp": "East Palestine, OH"
 },
 {
 "key": "rangers/Gavrikov",
@@ -1168,12 +1168,12 @@
 "bp": "Calgary, AB"
 },
 {
-"key": "stlouis/McTavish",
+"key": "stlouis/Snuggerud",
 "slug": "stlouis",
-"name": "McTavish",
-"pos": "C",
-"born": "Jan 30, 2003",
-"bp": "Zurich, Switzerland"
+"name": "Snuggerud",
+"pos": "RW",
+"born": "Jun 1, 2004",
+"bp": "Minneapolis, MN"
 },
 {
 "key": "stlouis/Broberg",
@@ -1352,12 +1352,12 @@
 "bp": "Sundsvall, Sweden"
 },
 {
-"key": "vancouver/Rossi",
+"key": "vancouver/Lekkerimäki",
 "slug": "vancouver",
-"name": "Rossi",
-"pos": "C",
-"born": "Sep 23, 2001",
-"bp": "Feldkirch, Austria"
+"name": "Lekkerimäki",
+"pos": "LW",
+"born": "Jul 24, 2004",
+"bp": "Tullinge, Sweden"
 },
 {
 "key": "vancouver/Boeser",

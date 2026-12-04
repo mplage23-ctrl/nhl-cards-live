@@ -5,7 +5,6 @@
  "matched": 192,
  "cards": 192,
  "injured": [
-  "anaheim/Carlsson",
   "boston/E. Lindholm",
   "boston/Pastrnak",
   "chicago/Bedard",
@@ -13,15 +12,13 @@
   "colorado/MacKinnon",
   "edmonton/Andersen",
   "montreal/Matheson",
-  "rangers/Shesterkin",
+  "newjersey/Bratt",
   "seattle/Catton",
-  "seattle/McCann",
   "tampa/Hedman",
   "utah/Sergachev",
-  "vancouver/Demko",
   "vancouver/Pettersson",
   "washington/Chychrun",
   "washington/Kyrou"
  ],
- "espn_ir_listed": 93
+ "espn_ir_listed": 67
 }
